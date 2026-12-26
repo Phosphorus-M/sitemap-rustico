@@ -20,8 +20,8 @@ impl From<&str> for Project {
             ("home", "src") => {
                 if let Some(page) = parts.get(3) {
                     let url = format!("https://rustlang-es.org/{}", page)
-                        .replace("projects", "proyectos")
-                        .replace("communities", "comunidades")
+                        .replace("communities", "comunidad")
+                        .replace("contributors", "colaboradores")
                         .replace("/index", "");
 
                     Project::Home(url)
@@ -29,9 +29,11 @@ impl From<&str> for Project {
                     Project::Home("https://rustlang-es.org".to_string())
                 }
             }
+            ("blog", "index") => Project::Blog { article_type: ArticleType::Listing, url: "https://blog.rustlang-es.org".to_string() },
+            ("blog", "pages") => Project::Blog { article_type: ArticleType::Listing, url: format!("https://blog.rustlang-es.org/pages/{}", parts[2]) },
             ("blog", "articles") => Project::Blog { article_type: ArticleType::Article, url: format!("https://blog.rustlang-es.org/articles/{}", parts[2]) },
             ("blog", "esta_semana_en_rust") => Project::Blog { article_type: ArticleType::ThisWeekInRust, url: format!("https://blog.rustlang-es.org/articles/{}", parts[2]) },
-            ("blog", "tags") => Project::Blog { article_type: ArticleType::Tag, url: format!("https://blog.rustlang-es.org/tags/{}", parts[2]) },
+            ("blog", "tags") => Project::Blog { article_type: ArticleType::Tag, url: format!("https://blog.rustlang-es.org/tags/{}", parts[2..].join("/")) },
             ("book", "src") => Project::Book(format!("https://book.rustlang-es.org/{}", parts[2])),
             ("dotnet", "src") => {
                 if let Some(page) = parts.get(4) {

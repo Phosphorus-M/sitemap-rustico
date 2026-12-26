@@ -1,6 +1,6 @@
 [workspace]
-members = ["generate", "tags"]
-default-members = ["generate", "tags"]
+members = ["generate", "listings"]
+default-members = ["generate", "listings"]
 
 [workspace.dependencies]
 chrono = "0.4.39"

@@ -22,6 +22,9 @@ impl From<ArticleType> for Changefreq {
             ArticleType::Tag => Changefreq {
                 field: Freq::Monthly,
             },
+            ArticleType::Listing => Changefreq {
+                field: Freq::Weekly,
+            },
         }
     }
 }

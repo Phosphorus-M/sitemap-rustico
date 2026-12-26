@@ -17,9 +17,9 @@ mod models;
 
 const PATHS_TO_IGNORE: [&str; 7] = [
     "book/src/SUMMARY",
-    "home/src/pages/communidad",   /* communidad.rs */
-    "home/src/pages/contributors", /* contributors.rs */
-    "home/src/pages/mod",          /* mod.rs */
+    "home/src/pages/mod",
+    "home/src/pages/events", 
+    "home/src/pages/projects",
     /* dotnet book*/
     "dotnet/src/es/SUMMARY",
     "dotnet/src/es/license",
